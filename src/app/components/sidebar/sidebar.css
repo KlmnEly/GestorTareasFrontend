@@ -1,0 +1,8 @@
+a {
+    transition: .5s all;
+}
+
+.activarLink, a:hover {
+    transform: translateX(15px);
+}
+

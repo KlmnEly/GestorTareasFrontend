@@ -1,0 +1,63 @@
+<body>
+    <div class="card-auth">
+        <div class="panel-blue">
+            <h2>Hola, Bienvenido</h2>
+            <p>¿No tienes una cuenta?</p>
+            <button id="btnRegister"
+                class="btn btn-outline-light">Registrarse</button>
+        </div>
+        <div class="form-side">
+            <div class="form-title">Login</div>
+            <div id="loginMessage"
+                class="alert alert-danger d-none p-2 text-center">Usuario no
+                registrado</div>
+            <div id="loginSuccess"
+                class="alert alert-success d-none p-2 text-center">Sesión
+                iniciada correctamente</div>
+            <form (ngSubmit)="onSubmit()" #form="ngForm">
+                <div class="mb-3">
+                    <label class="form-label">Nombre Del Usuario</label>
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="username"
+                            class="form-control"
+                            name="username"
+                            [(ngModel)]="credentials.username"
+                            required
+                            minlength="0"
+                            maxlength="50"
+                            #usernameField="ngModel">
+<!-- 
+                        @if(usernameField.invalid && usernameField.touched) {
+                        <div class="invalido">
+                            El username es incorrecto, hazlo bien.
+                        </div>
+                        } -->
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <input
+                            type="password"
+                            id="password"
+                            class="form-control"
+                            name="password"
+                            [(ngModel)]="credentials.password"
+                            required
+                            minlength="0"
+                            maxlength="30">
+                    </div>
+                </div>
+                <div
+                    class="d-flex justify-content-between align-items-center mb-3">
+                    <a href="#" class="form-note">¿Olvidaste tu contraseña?</a>
+                </div>
+                <button class="btn btn-primary custom w-100" type="submit"
+                    [disabled]="!form.valid">Login</button>
+            </form>
+        </div>
+    </div>
+
+</body>

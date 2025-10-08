@@ -1,0 +1,52 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Contenedor general */
+main {
+  display: grid;
+  grid-template-columns: 220px 1fr; /* sidebar + contenido */
+  grid-template-rows: 60px 1fr;     /* header + resto */
+  grid-template-areas:
+    "header header"
+    "sidebar content";
+  height: 100vh;
+}
+
+/* Header */
+app-header {
+  grid-area: header;
+}
+
+/* Sidebar */
+app-sidebar {
+  grid-area: sidebar;
+}
+
+router-outlet {
+  display: none;
+}
+
+/* Contenido */
+app-tasks {
+  grid-area: content;
+  overflow-y: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60px auto;
+    grid-template-areas:
+      "header"
+      "content";
+  }
+
+  app-sidebar {
+    display: none;
+  }
+}
